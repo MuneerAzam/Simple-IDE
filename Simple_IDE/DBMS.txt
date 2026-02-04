@@ -1,0 +1,65 @@
+create table Department(
+    Did varchar2(6) PRIMARY KEY not null,
+    Dname VARCHAR2(50),
+    Block varchar2(2),
+    HOD varchar2(10),
+    FOREIGN key (HOD) references Employ(Eid)
+);
+create table Courses(
+    Cid varchar2(6) primary key not null,
+    Cname varchar2(30),
+    Credits number(2)
+);
+create table Employ(
+    Eid VARCHAR2(10) primary key not null,
+    Ename varchar2(50),
+    Salary number not null,
+    Teaches char(1) check(Teaches in('Y','N')),
+    Subject VARCHAR2(30)
+);
+Create TABLE Student(
+    RollNo VARCHAR2(10) primary key not null,
+    AdhaarNo NUMBER(12) unique,
+    Sname VArchar2(50),
+    PhNo number(10),
+    Address VARCHAR2(100),
+    Tcredits number(2),
+    DOB DATE
+);
+create table Enrolls(
+    RollNo VArchar2(10) not null,
+    Cid VARCHAR2(6) not null,
+    Sdate date,
+    Edate date,
+    CreditsObtained number(2),
+    PRIMARY KEY(RollNo,Cid),
+    foreign key(RollNo) references Student(RollNo),
+    foreign key(Cid) references Courses(Cid)
+);
+CREATE TABLE Parent(
+    RollNo VArchar2(10) not null,
+    Pname varchar2(50),
+    PphNo number(10),
+    Income number,
+    Relation varchar2(8) check (Relation in('Mother','Father','Guardian')) not null,
+    PRIMARY key (RollNo,Relation),
+    FOREIGN key (RollNo) references Student(RollNo)
+);
+create table Belongsto(
+    RollNo VARCHAR2(10) not null,
+    Did Varchar2(6) not null,
+    Section CHAR(1),
+    Semester number(1),
+    foreign key (RollNo) references Student(RollNo),
+    foreign key (Did) REFERENCES Department(Did) 
+);
+create view Dep_info as
+SELECT 
+d.Did,
+e.Ename as HOD,
+count(case when emp.Teaches='Y' then 1 end)as TeacherCount,
+count(case when emp.Teaches='N' then 1 end)as WorkerCount
+from Department d
+LEFT join Employ e on d.HOD=e.Eid
+left join Employ emp ON d.Did=emp.Did
+Group by d.Did,e.Ename;

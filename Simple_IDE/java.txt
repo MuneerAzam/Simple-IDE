@@ -1,0 +1,33 @@
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int n =nums.length;
+        int espace=0;
+        boolean dub=false,empty=false,first=false;
+        if(nums.length<1)
+        return 0;
+        for(int i=1;i<n;i++){
+            if(nums[i]==101)
+            continue;
+            if(empty=true){
+                nums[espace]=nums[i];
+                espace++;
+            }
+            if(nums[i]==nums[i-1]) {
+                dub=true;
+                first=true;
+                }
+            if(dub){
+                while(dub){
+                    i++;
+                    if(nums[i]==nums[i-1]) {
+                        nums[i]=101;
+                        }
+                    else
+                    dub=false;
+                }
+            }
+            if (!first) espace=i;
+        }
+        return espace;
+    }
+}
